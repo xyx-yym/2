@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的旅行回忆相册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background-color: #f4f6f7;
+            color: #333;
+            padding-bottom: 80px;
+        }
+        /* 顶部标题栏 */
+        header {
+            background: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        header h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        header p {
+            color: #777;
+            font-size: 16px;
+        }
+        /* 分类导航 */
+        .nav-box {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+        .nav-btn {
+            padding: 12px 28px;
+            border: none;
+            background: #3474a7;
+            color: white;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: #265980;
+        }
+        .nav-btn.active {
+            background: #265980;
+        }
+        /* 容器 */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .title-line {
+            margin: 50px 0 25px;
+            font-size: 24px;
+            border-left: 5px solid #3474a7;
+            padding-left: 15px;
+        }
+        /* 图片网格布局 */
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+        .img-item {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+        .img-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+        }
+        .img-item p {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+        /* 景点页面默认隐藏 */
+        .place-page {
+            display: none;
+        }
+        .place-page.show {
+            display: block;
+        }
+        /* 底部落款 */
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>我的旅行回忆相册</h1>
+    <p>谢雨轩 | 珍藏走过的每一处风景：九寨沟 · 西江千户苗寨 · 峨眉山</p>
+</header>
+
+<!-- 景点切换导航 -->
+<div class="nav-box">
+    <button class="nav-btn active" onclick="switchPlace('all')">全部风景</button>
+    <button class="nav-btn" onclick="switchPlace('jiuzhaigou')">九寨沟</button>
+    <button class="nav-btn" onclick="switchPlace('xijiang')">西江千户苗寨</button>
+    <button class="nav-btn" onclick="switchPlace('emei')">峨眉山</button>
+</div>
+
+<div class="container">
+    <!-- 全部照片合集 -->
+    <div id="all" class="place-page show">
+        <h2 class="title-line">全部旅行照片合集</h2>
+        <div class="img-grid">
+            <!-- 九寨沟照片 自行替换文件名 -->
+            <div class="img-item">
+                <img src="./photo/九寨沟图片1.jpg" alt="九寨沟风景">
+                <p>九寨沟 · 彩池海子</p>
+            </div>
+            <div class="img-item">
+                <img src="./photo/九寨沟图片2.jpg" alt="九寨沟瀑布">
+                <p>九寨沟 · 珍珠滩瀑布</p>
+            </div>
+            <!-- 西江苗寨照片 -->
+            <div class="img-item">
+                <img src="./photo/西江图片1.jpg" alt="西江夜景">
+                <p>西江千户苗寨 · 万家灯火</p>
+            </div>
+            <div class="img-item">
+                <img src="./photo/西江图片2.jpg" alt="吊脚楼">
+                <p>西江千户苗寨 · 山间吊脚楼</p>
+            </div>
+            <!-- 峨眉山照片 -->
+            <div class="img-item">
+                <img src="./photo/峨眉山图片1.jpg" alt="金顶普贤">
+                <p>峨眉山 · 十方普贤金像</p>
+            </div>
+            <div class="img-item">
+                <img src="./photo/峨眉山图片2.jpg" alt="雾凇云海">
+                <p>峨眉山 · 冬日雾凇云海</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 九寨沟单独相册 -->
+    <div id="jiuzhaigou" class="place-page">
+        <h2 class="title-line">九寨沟 · 川西碧水秘境</h2>
+        <div class="img-grid">
+            <div class="img-item">
+                <img src="./photo/九寨沟图片1.jpg" alt="九寨沟彩池">
+                <p>五彩彩池</p>
+            </div>
+            <div class="img-item">
+                <img src="./photo/九寨沟图片2.jpg" alt="珍珠滩瀑布">
+                <p>珍珠滩瀑布</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 西江千户苗寨单独相册 -->
+    <div id="xijiang" class="place-page">
+        <h2 class="title-line">西江千户苗寨 · 山间烟火古寨</h2>
+        <div class="img-grid">
+            <div class="img-item">
+                <img src="./photo/西江图片1.jpg" alt="苗寨夜景">
+                <p>山谷万家灯火</p>
+            </div>
+            <div class="img-item">
+                <img src="./photo/西江图片2.jpg" alt="白水河风雨桥">
+                <p>白水河风雨桥倒影</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 峨眉山单独相册 -->
+    <div id="emei" class="place-page">
+        <h2 class="title-line">峨眉山 · 冰雪仙山佛境</h2>
+        <div class="img-grid">
+            <div class="img-item">
+                <img src="./photo/峨眉山图片1.jpg" alt="金顶普贤">
+                <p>金顶十方普贤</p>
+            </div>
+            <div class="img-item">
+                <img src="./photo/峨眉山图片2.jpg" alt="山间雾凇">
+                <p>冬日山林雾凇</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    属于我的独家旅行回忆 | 记录每一次奔赴山河的瞬间
+</footer>
+
+<script>
+// 切换相册页面
+function switchPlace(id) {
+    // 隐藏所有板块
+    document.querySelectorAll('.place-page').forEach(item=>{
+        item.classList.remove('show');
+    })
+    // 显示选中板块
+    document.getElementById(id).classList.add('show');
+    // 切换按钮样式
+    document.querySelectorAll('.nav-btn').forEach(btn=>{
+        btn.classList.remove('active');
+    })
+    event.target.classList.add('active');
+}
+// 兼容中文图片文件名
+document.addEventListener('DOMContentLoaded', function(){
+    const imgs = document.querySelectorAll('img');
+    imgs.forEach(img=>{
+        let src = img.getAttribute('src');
+        if(src && src.startsWith('./photo/')){
+            try{encodeURI(src)}catch(e){}
+        }
+    })
+})
+</script>
+</body>
+</html>
